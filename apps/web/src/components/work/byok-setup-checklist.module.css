@@ -1,0 +1,76 @@
+.card {
+  width: min(565px, 100%);
+  margin: 18px auto 0;
+  padding: 16px;
+  border: 1px solid #333537;
+  border-radius: 10px;
+  background: #18191a;
+  text-align: left;
+}
+
+.card h2 {
+  margin: 0 0 12px;
+  color: #e3e5e6;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.steps {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 9px;
+  align-items: start;
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #4a4d50;
+  border-radius: 50%;
+  color: #c5c8ca;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.steps li > div {
+  display: grid;
+  gap: 3px;
+  color: #92979b;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.steps strong {
+  color: #d4d7d9;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.steps a {
+  width: fit-content;
+  color: #d4d7d9;
+  text-underline-offset: 3px;
+}
+
+.status {
+  color: #b4b8bb;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .steps,
+  .number {
+    scroll-behavior: auto;
+  }
+}

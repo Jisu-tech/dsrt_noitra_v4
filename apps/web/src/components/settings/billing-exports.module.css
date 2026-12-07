@@ -1,0 +1,52 @@
+.card{width:min(620px,100%);max-height:calc(100vh - 36px);overflow:auto;border:1px solid #303336;border-radius:16px;background:#171819;padding:28px;box-shadow:0 20px 70px #0004}
+.card h1{font-size:27px}
+.intro{margin:10px 0 18px;color:#aeb2b5;font-size:13px;line-height:1.5}
+.warning{border:1px solid #725c40;border-radius:9px;background:#28231d;padding:11px 12px;color:#dbc8aa;font-size:11px;line-height:1.55}
+.warning strong{color:#f0d5ab}
+.form{display:grid;gap:8px;margin-top:19px}
+.form label{margin-top:5px;color:#c6c9cb;font-size:12px}
+.form input,.form select,.form textarea{width:100%;border:1px solid #383b3e;border-radius:8px;background:#101112;color:#eee;padding:10px 12px;font:inherit;font-size:12px}
+.form input[type=file]{padding:9px;color:#aeb2b5}
+.form textarea{resize:vertical;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px}
+.form input:focus-visible,.form select:focus-visible,.form textarea:focus-visible,.back:focus-visible{outline:2px solid #a9b9c7;outline-offset:3px}
+.form button{margin-top:7px}
+.dateFields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dateFields>div{display:grid;gap:8px}
+.muted{margin:0;color:#858a8e;font-size:10px;line-height:1.5}
+.success{border:1px solid #395045;border-radius:8px;padding:9px 11px;color:#b6d5c0;font-size:11px;line-height:1.5}
+.saved{margin-top:22px;border-top:1px solid #303336;padding-top:14px}
+.saved h2{margin:0 0 10px;color:#dfe1e2;font-size:13px;font-weight:600}
+.saved ul{margin:0;padding:0;list-style:none}
+.saved li{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid #292c2e;color:#aeb2b5;font-size:11px}
+.saved li div{display:grid;gap:4px;min-width:0}
+.saved li strong{color:#e0e2e3;font-weight:600;overflow-wrap:anywhere}
+.saved li small{color:#858a8e;font-size:10px}
+.digest{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.review{border:1px solid #725c40;border-radius:99px;padding:4px 8px;color:#e0c8a5;font-size:9px;white-space:nowrap}
+.pending{border:1px solid #495057;border-radius:99px;padding:4px 8px;color:#b1bbc4;font-size:9px;white-space:nowrap}
+.previewButton,.previewHeading button{border:1px solid #44494d;border-radius:7px;background:#202224;color:#d9dcde;padding:6px 9px;font:inherit;font-size:10px;cursor:pointer}
+.previewButton:disabled{opacity:.6;cursor:wait}
+.preview{margin-top:16px;border:1px solid #35393c;border-radius:10px;background:#121314;padding:12px}
+.previewHeading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.previewHeading h2{margin:0;color:#e2e4e5;font-size:13px;font-weight:600}
+.preview>p{margin:8px 0}
+.tableWrap{max-height:340px;overflow:auto;border:1px solid #303336;border-radius:7px}
+.tableWrap table{border-collapse:collapse;width:100%;font-size:10px}
+.tableWrap th,.tableWrap td{max-width:260px;padding:7px 9px;border-bottom:1px solid #292c2e;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;vertical-align:top}
+.tableWrap th{position:sticky;top:0;background:#202224;color:#dce0e2;font-weight:600}
+.preview>.digest{display:block;margin-top:8px}
+.attribution{margin-top:18px;border:1px solid #303336;border-radius:10px;background:#121314;padding:13px}
+.attribution h2{margin:0 0 8px;color:#dfe1e2;font-size:13px;font-weight:600}
+.attributionForm{display:grid;gap:8px;margin-top:12px}
+.attributionForm>label:not(.attestation){margin-top:4px;color:#c6c9cb;font-size:11px}
+.attributionForm input:not([type=checkbox]),.attributionForm select{width:100%;border:1px solid #383b3e;border-radius:8px;background:#101112;color:#eee;padding:9px 11px;font:inherit;font-size:11px}
+.attestation{display:flex;align-items:flex-start;gap:8px;margin-top:5px;color:#b7bbbe;font-size:10px;line-height:1.5}
+.attestation input{margin:2px 0 0;accent-color:#d0d3d5}
+.attributionForm button{margin-top:4px}
+.attributionList{margin:14px 0 0;padding:0;list-style:none}
+.attributionList li{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #292c2e;color:#aeb2b5;font-size:10px}
+.attributionList li div{display:grid;gap:4px;min-width:0}
+.attributionList li strong{color:#e0e2e3;font-weight:600;overflow-wrap:anywhere}
+.attributionList li small{color:#858a8e;font-size:9px;overflow-wrap:anywhere}
+.back{display:inline-block;margin-top:18px;color:#aeb3b6;font-size:11px;text-decoration:none}
+@media(max-width:520px){.card{padding:20px}.dateFields{grid-template-columns:1fr}}

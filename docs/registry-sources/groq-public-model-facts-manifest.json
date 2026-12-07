@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "48d23e57-9eae-4a48-b22e-54032602cc50",
+  "providerId": "eb007244-6195-4b27-a85e-9c2c7b5c8744",
+  "sourceKey": "groq.public-model-facts",
+  "revision": "groq-public-model-facts-2026-12-06-v1",
+  "approvalState": "approved",
+  "host": "console.groq.com",
+  "paths": ["/docs/model/openai/gpt-oss-20b"],
+  "credentialRole": null,
+  "responseSchemaRevision": "groq.public-model-facts.html.v1",
+  "coverageScopeDigest": "20bdfc1d77f3c8cc7194b201a31eb602c9b3152793c97bb9e81260e3fe0d71ab",
+  "pagination": { "kind": "none" },
+  "requestTimeoutMs": 15000,
+  "maxPages": 1,
+  "maxDecodedBytes": 1048576,
+  "manifestDigest": "72089a84c0bd9b84a3bd7e8784662d257299deec7ea552ba0d9993d85ef602f2"
+}

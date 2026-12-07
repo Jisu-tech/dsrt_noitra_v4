@@ -1,0 +1,89 @@
+services:
+  noitra-live:
+    build:
+      context: .
+      dockerfile: Dockerfile.local-live
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:?Set NEXT_PUBLIC_SUPABASE_URL in .env}
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:?Set NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY in .env}
+    image: dsrt-ai-noitra-n4:local-live
+    container_name: dsrt-ai-noitra-n4-live
+    init: true
+    restart: unless-stopped
+    dns:
+      - ${NOITRA_DOCKER_DNS_SERVER:?Set NOITRA_DOCKER_DNS_SERVER to a DNS resolver reachable from Docker}
+    command: ["node", "scripts/start-local-live.mjs"]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=256m
+    ports:
+      - "127.0.0.1:3001:3000"
+    environment:
+      PORT: "3000"
+      NOITRA_PUBLIC_PORT: "3001"
+      APP_ORIGIN: ${APP_ORIGIN:?Set APP_ORIGIN in .env}
+      NOITRA_CODEX_CACHE_DIR: /noitra-cache
+      NOITRA_LOCAL_LIVE_RUNTIME_MODE: production
+      NOITRA_NEXT_PROD_DIST_DIR: .next-prod
+      NOITRA_LOCAL_LIVE_CONTAINER_BIND: "1"
+      NOITRA_DB_SSL_CA_FILE: /run/noitra/prod-ca-2021.crt
+      NOITRA_STORAGE_BROKER_HOST: 127.0.0.1
+      NOITRA_STORAGE_BROKER_PORT: "44000"
+    volumes:
+      - type: bind
+        source: C:/Users/jisum/Documents/Codex/_noitra-codex-cache
+        target: /noitra-cache
+      - type: bind
+        source: ./.env
+        target: /app/.env
+        read_only: true
+      - type: bind
+        source: ./.env.worker
+        target: /app/.env.worker
+        read_only: true
+      - type: bind
+        source: C:/Users/jisum/Documents/Codex/_noitra-codex-cache/supabase/prod-ca-2021.crt
+        target: /run/noitra/prod-ca-2021.crt
+        read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "node", "scripts/check-local-live-readiness.mjs"]
+      interval: 15s
+      timeout: 6s
+      retries: 3
+      start_period: 90s
+  noitra-verifier:
+    image: dsrt-ai-noitra-n4:local-live
+    container_name: dsrt-ai-noitra-n4-verifier
+    init: true
+    restart: unless-stopped
+    depends_on:
+      noitra-live:
+        condition: service_healthy
+    # Share the app container's network namespace so the verifier reaches the
+    # Storage broker on loopback; the broker remains unpublished to the host.
+    network_mode: "service:noitra-live"
+    env_file:
+      - ./.env.verifier
+    # The image already contains the built verifier. Do not invoke Corepack at
+    # runtime: /tmp is ephemeral and the service must not need package-registry
+    # access just to start.
+    command: ["node", "apps/verifier/dist/main.js"]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    environment:
+      NOITRA_STORAGE_BROKER_URL: http://127.0.0.1:44000
+      NOITRA_DB_SSL_CA_FILE: /run/noitra/prod-ca-2021.crt
+    volumes:
+      - type: bind
+        source: C:/Users/jisum/Documents/Codex/_noitra-codex-cache/supabase/prod-ca-2021.crt
+        target: /run/noitra/prod-ca-2021.crt
+        read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

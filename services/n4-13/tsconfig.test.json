@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": "../..",
+    "paths": {
+      "@noitra/admission": ["packages/admission/src/index.ts"],
+      "@noitra/contracts/v1": ["packages/contracts/src/v1/index.ts"],
+      "@noitra/contracts/v2": ["packages/contracts/src/v2/index.ts"],
+      "@noitra/evaluation": ["packages/evaluation/src/index.ts"],
+      "@noitra/execution": ["packages/execution/src/index.ts"]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@noitra/verifier",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "check-identity": "node --env-file-if-exists=../../.env.verifier --import tsx src/check-identity.ts",
+    "dev": "node --env-file-if-exists=../../.env.verifier --import tsx src/main.ts",
+    "start": "node --env-file-if-exists=../../.env.verifier dist/main.js",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@noitra/admission": "workspace:*",
+    "@noitra/contracts": "workspace:*",
+    "@noitra/evaluation": "workspace:*",
+    "@noitra/persistence": "workspace:*",
+    "pg": "8.23.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "@types/pg": "8.15.5",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3"
+  }
+}

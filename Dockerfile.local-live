@@ -1,0 +1,46 @@
+FROM node:24.18.0-bookworm-slim
+
+ENV COREPACK_HOME=/tmp/corepack \
+    PNPM_HOME=/tmp/pnpm \
+    PATH=/tmp/pnpm:$PATH
+
+WORKDIR /app
+RUN corepack enable && corepack prepare pnpm@10.34.9 --activate
+ARG NEXT_PUBLIC_SUPABASE_URL
+ARG NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+ENV NEXT_PUBLIC_SUPABASE_URL=$NEXT_PUBLIC_SUPABASE_URL \
+    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY \
+    NOITRA_NEXT_PROD_DIST_DIR=.next-prod \
+    NOITRA_NEXT_STATIC_CONCURRENCY=1
+
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+COPY patches/next@16.5.0.patch patches/next@16.5.0.patch
+COPY apps/web/package.json apps/web/package.json
+COPY apps/worker/package.json apps/worker/package.json
+COPY apps/verifier/package.json apps/verifier/package.json
+COPY packages/admission/package.json packages/admission/package.json
+COPY packages/assessment/package.json packages/assessment/package.json
+COPY packages/context/package.json packages/context/package.json
+COPY packages/contracts/package.json packages/contracts/package.json
+COPY packages/evaluation/package.json packages/evaluation/package.json
+COPY packages/execution/package.json packages/execution/package.json
+COPY packages/intake/package.json packages/intake/package.json
+COPY packages/persistence/package.json packages/persistence/package.json
+COPY packages/planning/package.json packages/planning/package.json
+COPY packages/qualification/package.json packages/qualification/package.json
+COPY packages/registry/package.json packages/registry/package.json
+COPY packages/repair/package.json packages/repair/package.json
+COPY packages/runtime-config/package.json packages/runtime-config/package.json
+COPY services/n4-13/package.json services/n4-13/package.json
+
+RUN --mount=type=cache,id=noitra-pnpm-store,target=/pnpm/store pnpm install --frozen-lockfile --store-dir=/pnpm/store
+COPY . .
+RUN test -n "$NEXT_PUBLIC_SUPABASE_URL" \
+    && test -n "$NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY" \
+    && mkdir -p /noitra-cache \
+    && pnpm --workspace-concurrency=1 --filter "@noitra/web..." --filter "@noitra/worker..." --filter "@noitra/verifier..." build \
+    && chown -R node:node /app /noitra-cache
+
+USER node
+EXPOSE 3000
+CMD ["node", "scripts/start-local-live.mjs"]

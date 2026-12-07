@@ -1,0 +1,14 @@
+{
+  "name": "@noitra/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": { "types": "./src/index.ts", "import": "./dist/index.js" },
+    "./v1": { "types": "./src/v1/index.ts", "import": "./dist/v1/index.js" },
+    "./v2": { "types": "./src/v2/index.ts", "import": "./dist/v2/index.js" }
+  },
+  "scripts": { "build": "tsc -p tsconfig.json", "typecheck": "tsc -p tsconfig.json --noEmit", "test": "pnpm build && node --test test/*.test.js && node --experimental-strip-types --test test/*.test.mjs" },
+  "dependencies": { "@noble/hashes": "1.8.0", "json-canonicalize": "3.0.1", "zod": "4.6.7" },
+  "devDependencies": { "@types/node": "26.6.6", "typescript": "6.0.3" }
+}

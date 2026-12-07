@@ -1,0 +1,66 @@
+project_id = "noitra-n4-local"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[db.pooler]
+enabled = false
+
+[realtime]
+enabled = true
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://localhost:3001"
+additional_redirect_urls = [
+  "http://localhost:3001/auth/confirm",
+  "http://localhost:3001/auth/callback*",
+  "http://localhost:3000/auth/callback",
+]
+enable_signup = true
+jwt_expiry = 3600
+
+[storage]
+enabled = true
+file_size_limit = "10MiB"
+
+[storage.buckets.noitra-input-originals]
+public = false
+file_size_limit = "8MiB"
+
+[storage.buckets.noitra-input-derived]
+public = false
+file_size_limit = "8MiB"
+
+[storage.buckets.noitra-execution-candidates]
+public = false
+file_size_limit = "2MiB"
+
+[storage.buckets.noitra-billing-source]
+public = false
+file_size_limit = "8MiB"
+
+[storage.buckets.noitra-registry-evidence]
+public = false
+file_size_limit = "5MiB"
+allowed_mime_types = ["application/json"]
+
+[analytics]
+enabled = false

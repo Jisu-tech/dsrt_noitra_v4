@@ -1,0 +1,31 @@
+{
+  "name": "@noitra/planning",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm --filter @noitra/contracts build && pnpm build && node --import tsx --test test/*.test.js"
+  },
+  "dependencies": {
+    "@noitra/admission": "workspace:*",
+    "@noitra/assessment": "workspace:*",
+    "@noitra/context": "workspace:*",
+    "@noitra/contracts": "workspace:*",
+    "@noitra/evaluation": "workspace:*",
+    "@noitra/execution": "workspace:*",
+    "@noitra/registry": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "typescript": "6.0.3"
+  }
+}

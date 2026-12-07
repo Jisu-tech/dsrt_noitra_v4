@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": false,
+    "declaration": true,
+    "paths": {
+      "@noitra/admission": ["../admission/dist/index.d.ts"],
+      "@noitra/contracts/v1": ["../contracts/dist/v1/index.d.ts"]
+    },
+    "rootDir": "src",
+    "outDir": "dist",
+    "noEmit": false,
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts"]
+}

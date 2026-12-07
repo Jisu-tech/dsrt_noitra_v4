@@ -1,0 +1,19 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": false,
+    "declaration": true,
+    "rootDir": "src",
+    "outDir": "dist",
+    "noEmit": false,
+    "types": ["node"],
+    "paths": {
+      "@noitra/admission": ["../../packages/admission/dist/index.d.ts"],
+      "@noitra/contracts/v1": ["../../packages/contracts/dist/v1/index.d.ts"],
+      "@noitra/evaluation": ["../../packages/evaluation/dist/index.d.ts"],
+      "@supabase/supabase-js": ["../../apps/web/node_modules/@supabase/supabase-js/dist/index.d.mts"],
+      "zod": ["../../packages/contracts/node_modules/zod/index.d.ts"]
+    }
+  },
+  "include": ["src/**/*.ts"]
+}

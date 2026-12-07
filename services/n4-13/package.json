@@ -1,0 +1,26 @@
+{
+  "name": "@noitra/n4-13",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": { "types": "./src/index.ts", "import": "./dist/index.js" } },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --tsconfig tsconfig.test.json --test test/*.test.ts",
+    "start": "node --env-file-if-exists=../../.env --env-file-if-exists=../../.env.worker --env-file-if-exists=../../.env.n4-13 --env-file-if-exists=../../.env.n4-13.credentials dist/main.js"
+  },
+  "dependencies": {
+    "@noitra/admission": "workspace:*",
+    "@noitra/contracts": "workspace:*",
+    "@noitra/evaluation": "workspace:*",
+    "@supabase/supabase-js": "2.119.2",
+    "pg": "8.23.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "@types/pg": "8.15.5",
+    "typescript": "6.0.3"
+  }
+}

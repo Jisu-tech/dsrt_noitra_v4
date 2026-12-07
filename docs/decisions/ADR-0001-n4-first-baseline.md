@@ -1,0 +1,8 @@
+# ADR-0001: N4-01-first implementation baseline
+
+- **Date:** 2026-11-20
+- **Status:** Accepted as the current implementation default; upstream engineering approval remains pending.
+- **Context:** The Drive folder contains a recent N4-01–13 implementation series plus earlier V4 master and E-contract documents. The master labels itself a proposed engineering review baseline and says it is not a signed contract or proof of implementation. N4-01 (20 Nov 2026) provides the most recent empty-repository implementation sequence and defines local fixture execution before live providers.
+- **Decision:** Build the initial repository slice against N4-01’s workspace-scoped identity, strict contracts, Postgres admission, durable job, and fixture-first sequence. Preserve stricter cross-cutting controls in the master specification: least privilege, immutable evidence, explicit terminal states, truthful cost accounting, and no unsupported savings claims. Do not introduce live providers until registry, credentials, budgets, evaluation, security, and release gates are implemented and approved.
+- **Consequences:** The first migrations use `workspaces` and N4-01’s `memberships` model rather than assuming the older `organizations/projects` proposal is already deployed. The difference is recorded for source reconciliation; changing to a different tenant model requires a versioned ADR and migration plan.
+- **Open questions:** Authorized owner must confirm source precedence and acceptance authority; branch/CI policy; provisioned Supabase environments and project ownership; worker runtime; data retention and supported regions. The code remains fail-closed until dependencies are configured.

@@ -1,0 +1,257 @@
+.band {
+  position: relative;
+  overflow: hidden;
+}
+
+.elapsed {
+  margin-left: auto;
+  color: #858b90;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.head :global(.progress-chip) {
+  margin-left: 0;
+}
+
+.activity {
+  position: relative;
+  margin-top: 10px;
+  min-height: 64px;
+  overflow: visible;
+  background: #141414;
+  border-bottom: 1px solid #292929;
+}
+
+.activityRunning {
+  border-bottom-color: #454545;
+}
+
+.activitySummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  padding: 6px 10px 4px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.activitySummary::-webkit-details-marker { display: none; }
+
+.activityLines {
+  display: grid;
+  align-content: center;
+  width: min(100%, 560px);
+  min-height: 48px;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
+.activityLine,
+.activityTerminal {
+  display: block;
+  overflow: hidden;
+  color: #929292;
+  font-size: 12px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  animation: activityEnter 190ms ease-out both;
+}
+
+.currentActivityLine,
+.activityTerminal {
+  color: #d5d5d5;
+}
+
+.activityDisclosure {
+  flex: 0 0 auto;
+  color: #858c91;
+  font-size: 9px;
+  font-weight: 400;
+  text-align: right;
+}
+
+.activityList {
+  list-style: none;
+  margin: 0 !important;
+  max-height: 240px;
+  overflow: auto;
+  padding: 0 10px 10px !important;
+  overscroll-behavior: contain;
+  scrollbar-color: #41464a transparent;
+}
+
+.activityItem {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px !important;
+  min-height: 16px;
+  padding: 1px 0;
+  font-size: 12px;
+  line-height: 16px;
+  animation: activityEnter 190ms ease-out both;
+}
+
+@keyframes activityEnter {
+  from { opacity: 0.55; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.activityItem:not(:last-child)::before { content: none; }
+
+.eventLabel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.eventSequence {
+  color: #92979c;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.eventMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #92979c;
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.eventTime {
+  color: #9ba1a5;
+}
+
+.comparison {
+  width: min(790px, 100%);
+  overflow: hidden;
+  border: 1px solid #333639;
+  border-radius: 12px;
+  background: #171819;
+}
+
+.comparisonHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #303336;
+  color: #d5d7d9;
+  font-size: 11px;
+}
+
+.comparisonHeading span {
+  color: #92979c;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.comparisonGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.comparisonPanel {
+  min-width: 0;
+  padding: 14px;
+}
+
+.comparisonPanel + .comparisonPanel {
+  border-left: 1px solid #303336;
+}
+
+.quoteReview {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 14px 16px;
+  background: #171819;
+}
+
+.quoteReview h2 {
+  margin: 0;
+  color: #e2e4e5;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.quoteReview p { margin: 0; line-height: 1.5; }
+
+.quoteReview dl {
+  display: grid;
+  gap: 6px;
+  margin: 2px 0;
+}
+
+.quoteReview dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px 14px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #2d3032;
+}
+
+.quoteReview dt { color: #979da1; }
+.quoteReview dd { margin: 0; color: #d2d5d7; font-variant-numeric: tabular-nums; text-align: right; }
+
+.quoteReview button {
+  justify-self: start;
+  border: 1px solid #414548;
+  border-radius: 6px;
+  background: #202224;
+  color: #c7cbcd;
+  padding: 6px 9px;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.quoteReview button:disabled { opacity: .55; cursor: wait; }
+
+.responseActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  margin-top: 8px;
+}
+
+.responseAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #92979c;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.responseAction:hover { border-color: #292929; background: #171717; color: #f5f5f5; }
+.responseAction:focus-visible { outline: 2px solid #a9b9c7; outline-offset: 2px; }
+.copyStatus { color: #92979c; font-size: 10px; line-height: 1.4; }
+
+@media (max-width: 680px) {
+  .comparisonGrid { grid-template-columns: minmax(0, 1fr); }
+  .comparisonPanel + .comparisonPanel { border-top: 1px solid #303336; border-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .activityLine,
+  .activityTerminal,
+  .activityItem { animation: none; }
+}

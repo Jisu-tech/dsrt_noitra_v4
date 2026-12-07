@@ -1,0 +1,9 @@
+{
+  "name": "@noitra/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "node --env-file-if-exists=../../.env.worker --import tsx --watch src/main.ts", "dev:registry-publisher": "node --env-file-if-exists=../../.env.worker --import tsx --watch src/registry-publisher-main.ts", "build": "tsc -p tsconfig.json", "start": "node --env-file-if-exists=../../.env.worker dist/main.js", "start:registry-publisher": "node --env-file-if-exists=../../.env.worker dist/registry-publisher-main.js", "typecheck": "tsc -p tsconfig.json --noEmit", "test": "pnpm build && node --import tsx --test test/*.test.js test/*.test.ts", "provision-storage": "node --env-file-if-exists=../../.env.worker scripts/provision-storage-buckets.mjs" },
+  "dependencies": { "@noitra/admission": "workspace:*", "@noitra/assessment": "workspace:*", "@noitra/context": "workspace:*", "@noitra/contracts": "workspace:*", "@noitra/evaluation": "workspace:*", "@noitra/execution": "workspace:*", "@noitra/intake": "workspace:*", "@noitra/persistence": "workspace:*", "@noitra/planning": "workspace:*", "@noitra/registry": "workspace:*", "@noitra/runtime-config": "workspace:*", "@supabase/supabase-js": "2.119.2", "ajv": "8.20.0", "pg": "8.23.1", "zod": "4.6.7" },
+  "devDependencies": { "@types/node": "26.6.6", "@types/pg": "8.15.5", "tsx": "4.23.15", "typescript": "6.0.3" }
+}

@@ -1,0 +1,8 @@
+packages:
+  - apps/*
+  - packages/*
+  - services/*
+overrides:
+  '@noitra/qualification': link:packages/qualification
+patchedDependencies:
+  next@16.5.0: patches/next@16.5.0.patch

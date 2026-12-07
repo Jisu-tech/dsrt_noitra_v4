@@ -1,0 +1,18 @@
+{
+  "name": "@noitra/qualification",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "types": "./types/index.d.ts",
+  "exports": { ".": { "types": "./types/index.d.ts", "import": "./dist/index.js" } },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test test/guardrails.test.js test/release-approval.test.js test/release-lifecycle.test.js test/study-lifecycle.test.js"
+  },
+  "dependencies": {
+    "@noitra/admission": "workspace:*",
+    "@noitra/contracts": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

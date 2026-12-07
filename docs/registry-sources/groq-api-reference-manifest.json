@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "452eb174-80d8-562a-9613-f4ac47174f88",
+  "providerId": "eb007244-6195-4b27-a85e-9c2c7b5c8744",
+  "sourceKey": "groq.public-api-reference",
+  "revision": "groq-api-reference-2026-12-v1",
+  "approvalState": "approved",
+  "host": "console.groq.com",
+  "paths": [
+    "/docs/api-reference"
+  ],
+  "credentialRole": null,
+  "responseSchemaRevision": "groq.api-reference.html.v1",
+  "coverageScopeDigest": "ef072e94792216043b8a3335d298b472295a866fbb36582748d4ba074ab414d5",
+  "pagination": {
+    "kind": "none"
+  },
+  "requestTimeoutMs": 15000,
+  "maxPages": 1,
+  "maxDecodedBytes": 5242880,
+  "manifestDigest": "ae981019d650b98a9654eb8e0fd650829c77a9f3de0d0542da8b57149dcc3f5f"
+}

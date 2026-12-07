@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "catalog": {
+    "schemaVersion": 1,
+    "revision": "catalog.noitra.3",
+    "digest": "17b4c6d4ee4a9f69fbaf344c4b39f4d410c55136ed9d17f571a0dcaf1ca80837",
+    "recipes": [
+      {
+        "id": "recipe.work-evidence-summary",
+        "revision": "1.2.0",
+        "state": "approved",
+        "priority": 100,
+        "modes": [
+          "war_noitra",
+          "war_soul",
+          "work"
+        ],
+        "lanes": [
+          "noitra",
+          "soul"
+        ],
+        "taskFamilies": [
+          "summarize"
+        ],
+        "strategies": [
+          "direct"
+        ],
+        "steps": [
+          {
+            "id": "step.draft-summary",
+            "kind": "generate",
+            "outputSchemaRefs": [
+              "schema.answer.extractive.v1"
+            ],
+            "maxLimits": {
+              "maxMaterializedBytes": 16384,
+              "maxOutputTokens": 1024,
+              "maxDispatches": 1,
+              "maxAttempts": 1,
+              "maxWallMs": 30000
+            },
+            "crossObjectiveAssembly": false,
+            "recipeInstructions": "Return only JSON matching schema.answer.extractive.v1. Create a first-pass answer by selecting the smallest useful set of exact excerpts from the supplied authorized fragments. For every excerpt, copy the fragment ID, exact text, and UTF-8 byte offsets; do not paraphrase, infer, add headings, or introduce facts. If the supplied evidence does not answer the request, fail the output contract instead of inventing one. This is a draft for a second bounded pass, not the final answer. Do not use tools, external lookups, or perform additional tasks."
+          },
+          {
+            "id": "step.refine-summary",
+            "kind": "generate",
+            "outputSchemaRefs": [
+              "schema.answer.extractive.v1"
+            ],
+            "maxLimits": {
+              "maxMaterializedBytes": 16384,
+              "maxOutputTokens": 1024,
+              "maxDispatches": 1,
+              "maxAttempts": 1,
+              "maxWallMs": 30000
+            },
+            "crossObjectiveAssembly": false,
+            "recipeInstructions": "Return only JSON matching schema.answer.extractive.v1. Refine the supplied first-pass answer against the original task and authorized fragments. Remove irrelevant or redundant excerpts, preserve exact source wording and byte offsets, and improve coverage by selecting additional exact excerpts only when they directly answer the task. Never paraphrase, infer, or add facts. If the evidence does not support an answer, fail the output contract. This is the final answer; do not use tools or external lookups."
+          },
+          {
+            "id": "step.verify-summary-gates",
+            "kind": "verify",
+            "outputSchemaRefs": [
+              "schema.evaluation-gate-assessment.v1"
+            ],
+            "maxLimits": {
+              "maxMaterializedBytes": 16384,
+              "maxOutputTokens": 0,
+              "maxDispatches": 0,
+              "maxAttempts": 1,
+              "maxWallMs": 30000
+            },
+            "crossObjectiveAssembly": false
+          }
+        ],
+        "templates": [
+          {
+            "id": "template.direct-evidence-summary",
+            "revision": "1.2.0",
+            "strategy": "direct",
+            "nodes": [
+              {
+                "key": "draft",
+                "stepId": "step.draft-summary",
+                "binding": "deliverable",
+                "sourceBindings": [
+                  "fragments",
+                  "task"
+                ],
+                "dependsOnKeys": [],
+                "outputs": [
+                  {
+                    "port": "answer",
+                    "schemaRef": "schema.answer.extractive.v1"
+                  }
+                ],
+                "capabilityRequirementIds": [],
+                "limits": {
+                  "maxMaterializedBytes": 16384,
+                  "maxOutputTokens": 1024,
+                  "maxDispatches": 1,
+                  "maxAttempts": 1,
+                  "maxWallMs": 30000
+                },
+                "required": true
+              },
+              {
+                "key": "refine",
+                "stepId": "step.refine-summary",
+                "binding": "deliverable",
+                "sourceBindings": [
+                  "fragments",
+                  "task"
+                ],
+                "dependsOnKeys": [
+                  "draft"
+                ],
+                "outputs": [
+                  {
+                    "port": "answer",
+                    "schemaRef": "schema.answer.extractive.v1"
+                  }
+                ],
+                "capabilityRequirementIds": [],
+                "limits": {
+                  "maxMaterializedBytes": 16384,
+                  "maxOutputTokens": 1024,
+                  "maxDispatches": 1,
+                  "maxAttempts": 1,
+                  "maxWallMs": 30000
+                },
+                "finalOutputPort": "answer",
+                "required": true
+              },
+              {
+                "key": "verify",
+                "stepId": "step.verify-summary-gates",
+                "binding": "gate",
+                "sourceBindings": [],
+                "dependsOnKeys": [
+                  "refine"
+                ],
+                "outputs": [
+                  {
+                    "port": "assessment",
+                    "schemaRef": "schema.evaluation-gate-assessment.v1"
+                  }
+                ],
+                "capabilityRequirementIds": [],
+                "limits": {
+                  "maxMaterializedBytes": 16384,
+                  "maxOutputTokens": 0,
+                  "maxDispatches": 0,
+                  "maxAttempts": 1,
+                  "maxWallMs": 30000
+                },
+                "required": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schemas": [
+    {
+      "schemaRef": "schema.answer.extractive.v1",
+      "revision": "1.0.0",
+      "body": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "x-noitra-output-media-type": "application/json",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "kind",
+          "excerpts"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": 1
+          },
+          "kind": {
+            "const": "noitra.extractive-answer.v1"
+          },
+          "excerpts": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 128,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "excerptId",
+                "fragmentId",
+                "startByte",
+                "endByte",
+                "text"
+              ],
+              "properties": {
+                "excerptId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                },
+                "fragmentId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                },
+                "startByte": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2147483647
+                },
+                "endByte": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2147483647
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16384
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "schemaRef": "schema.evaluation-gate-assessment.v1",
+      "revision": "1.0.0",
+      "body": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "x-noitra-output-media-type": "application/json",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "inputDigest",
+          "evaluationPolicyRevision",
+          "interpretation",
+          "overall",
+          "gateResults",
+          "reasons",
+          "digest"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": 1
+          },
+          "inputDigest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "evaluationPolicyRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          },
+          "interpretation": {
+            "const": "receipt_binding_only"
+          },
+          "overall": {
+            "enum": [
+              "all_pass",
+              "failed",
+              "incomplete"
+            ]
+          },
+          "gateResults": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 256,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "gateId",
+                "mandatory",
+                "verdict",
+                "receiptDigest",
+                "applicabilityEvidenceDigest",
+                "reasonCodes"
+              ],
+              "properties": {
+                "gateId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                },
+                "mandatory": {
+                  "type": "boolean"
+                },
+                "verdict": {
+                  "enum": [
+                    "pass",
+                    "fail",
+                    "insufficient_evidence",
+                    "not_applicable"
+                  ]
+                },
+                "receiptDigest": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "applicabilityEvidenceDigest": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "reasonCodes": {
+                  "type": "array",
+                  "maxItems": 256,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                  }
+                }
+              }
+            }
+          },
+          "reasons": {
+            "type": "array",
+            "maxItems": 256,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            }
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  ]
+}
